@@ -50,14 +50,16 @@ void close_file(FILE *fichier, int fd)
     close(fd);
 }
 
-int main(void)
+/*int main(void)
 {
     const char *filename = "./one-structure.yolo";
-    //const char *str = "12345678";
+    
+    const char *str = "12345678";
+    
     FILE *fichier = create_file(filename);
     int fd = get_file_fd(filename);
 
     write_in_file(fd, fichier);
     close_file(fichier, fd);
     return 0;
-}
+}/*
