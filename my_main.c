@@ -11,8 +11,7 @@
 #include <unistd.h>
 #include <string.h>
 
-struct data
-{
+struct data {
     int nbr;
     char chr;
     char str[40];
@@ -40,8 +39,8 @@ void write_in_file(int fd, FILE *fichier)
 
     if (fichier != NULL) {
         write(fd, &a.nbr, 4);
-        write(fd, &a.chr, 1);
-        write(fd, a.str, strlen(a.str));
+        //write(fd, &a.chr, 1);
+        //write(fd, a.str, strlen(a.str));
     }
 }
 
@@ -50,11 +49,11 @@ void close_file(FILE *fichier, int fd)
     close(fd);
 }
 
-/*int main(void)
+int main(void)
 {
     const char *filename = "./one-structure.yolo";
     
-    const char *str = "12345678";
+    //const char *str = "12345678";
     
     FILE *fichier = create_file(filename);
     int fd = get_file_fd(filename);
@@ -62,4 +61,4 @@ void close_file(FILE *fichier, int fd)
     write_in_file(fd, fichier);
     close_file(fichier, fd);
     return 0;
-}/*
+}

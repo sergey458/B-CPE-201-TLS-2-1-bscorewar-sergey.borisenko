@@ -10,11 +10,11 @@ LIB	=	libmy.a
 SRC	=	my_strlen.c	\
 		my_revstr.c	\
 		my_atoi.c	\
-		add_sub_mul.c
+		ascii.c		\
 
-PROG 	=	yolotron.c
+PROG 	=	assembler.c
 
-MAIN	=	serge
+MAIN	=	asm
 
 OBJ	=	$(SRC:.c=.o)
 

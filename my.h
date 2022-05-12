@@ -10,8 +10,5 @@
 int my_strlen(char const *str);
 char *my_revstr(char *str);
 int my_atoi(char *str);
-int check_add(char *operation, int i);
-int check_sub(char *operation, int i);
-int check_mul(char *operation, int i);
-int check_put(char *operation, int i);
+int ascii(char c);
 #endif/* MY_H_ */

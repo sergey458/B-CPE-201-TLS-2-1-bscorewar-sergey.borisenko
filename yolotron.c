@@ -10,7 +10,25 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include "my.h"
+//#include "my.h"
+#include "add_sub_mul.c"
+#include "my_atoi.c"
+
+FILE *create_file(const char *filename)
+{
+    FILE *fichier = NULL;
+
+    fichier = fopen(filename, "w");
+    return fichier;
+}
+
+int get_file_fd(const char *filename)
+{
+    int fd = 0;
+
+    fd = open(filename, O_WRONLY);
+    return fd;
+}
 
 char *get_file_text(char *argv)
 {
@@ -58,7 +76,7 @@ int what_operation_1234(char *operation)
         return 4;
 }
 
-void parser(char *text, int letters)
+void parser(char *text, int letters, int fd)
 {
     char *operation = malloc(sizeof(char) * 4);
     int j = 0;
@@ -73,6 +91,7 @@ void parser(char *text, int letters)
     ab[1][10] = '\0';
     int i0 = 0;
     int i1 = 0;
+    int nbr = 0;
 
     operation[3] = '\0';
     for (int i = 0; i < letters; i++) {
@@ -83,7 +102,6 @@ void parser(char *text, int letters)
         if (j > 2) {
             j = 0;
             asmp = what_operation_1234(operation);
-            //printf("%d", asmp);
             if (asmp == 1) {
                 while (text[i] != '\n') {
                     if (text[i] == ' ')
@@ -101,9 +119,9 @@ void parser(char *text, int letters)
                 xy[0] = my_atoi(ab[0]);
                 xy[1] = my_atoi(ab[1]);
                 if (xy[0] != 0 && xy[1] != 0) {
-                    printf("%d\n\n", xy[0] + xy[1]);
-                    //printf("#%d#\n", xy[0]);
-                    //printf("&%d&\n", xy[1]);
+                    printf("%d\n", xy[0] + xy[1]);
+                    nbr = xy[0] + xy[1];
+                    write(fd, &nbr, 9);
                 }
                 i0 = 0;
                 i1 = 0;
@@ -126,9 +144,9 @@ void parser(char *text, int letters)
                 xy[0] = my_atoi(ab[0]);
                 xy[1] = my_atoi(ab[1]);
                 if (xy[0] != 0 && xy[1] != 0) {
-                    printf("%d\n\n", xy[0] - xy[1]);
-                    //printf("#%d#\n", xy[0]);
-                    //printf("&%d&\n", xy[1]);
+                    printf("%d\n", xy[0] - xy[1]);
+                    nbr = xy[0] + xy[1];
+                    write(fd, &nbr, 9);
                 }
                 i0 = 0;
                 i1 = 0;
@@ -151,20 +169,21 @@ void parser(char *text, int letters)
                 xy[0] = my_atoi(ab[0]);
                 xy[1] = my_atoi(ab[1]);
                 if (xy[0] != 0 && xy[1] != 0) {
-                    printf("%d\n\n", xy[0] * xy[1]);
-                    //printf("#%d#\n", xy[0]);
-                    //printf("&%d&\n", xy[1]);
+                    printf("%d\n", xy[0] * xy[1]);
+                    nbr = xy[0] + xy[1];
+                    write(fd, &nbr, 9);
                 }
                 i0 = 0;
                 i1 = 0;
                 lock = 0;
             }
             if (asmp == 4) {
-                //printf("$$$$$$");
-                while (text[i] != '\n') {
-                    printf("%c", text[i]);
+                while (text[i + 2] != '\n') {
+                    printf("%c", text[i + 2]);
+                    write(fd, &text[i + 2], 1);
                     i++;
                 }
+                printf("\n");
             }
         }
     }
@@ -176,10 +195,9 @@ int main(int argc, char **argv)
 {
     char *text = get_file_text(argv[1]);
     int letters = get_file_size(argv[1]);
-    parser(text, letters);
-    //printf("%d\n", letters);
-    //for(int i = 0; i < letters; i++)
-    //    printf("%c", text[i]);
+    FILE *fichier = create_file("./cor.cor");
+    int fd = get_file_fd("./cor.cor");
+    parser(text, letters, fd);
     free(text);
     return 0;
 }

@@ -6,7 +6,9 @@
 */
 #include <string.h>
 #include <stdio.h>
-#include "my.h"
+//#include "my.h"
+#include "my_strlen.c"
+#include "my_revstr.c"
 
 int ctoi(int res, char *str)
 {
